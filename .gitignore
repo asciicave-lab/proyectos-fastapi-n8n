@@ -1,0 +1,27 @@
+# Entornos y dependencias
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secretos y configuración local (se suben los .env.example)
+.env
+
+# Bases de datos y datos locales
+*.db
+automatizaciones-n8n/datos-n8n/
+
+# Archivos que generan los flujos de n8n
+automatizaciones-n8n/archivos/salidas/*
+!automatizaciones-n8n/archivos/salidas/ventas.csv
+!automatizaciones-n8n/archivos/salidas/informes/
+automatizaciones-n8n/archivos/salidas/informes/*
+!automatizaciones-n8n/archivos/salidas/informes/.gitkeep
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/

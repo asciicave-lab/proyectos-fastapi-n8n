@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis tareas</title>
+  <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body>
+  <header>
+    <h1>Mis tareas</h1>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="layout">
+    <!-- Barra lateral: categorías -->
+    <aside>
+      <h2>Categorías</h2>
+      <ul id="lista-categorias" class="categorias"></ul>
+      <form id="form-categoria" class="form-categoria">
+        <input type="color" name="color" value="#4f7cff" title="Color">
+        <input type="text" name="nombre" placeholder="Nueva categoría" maxlength="50" required>
+        <button type="submit" title="Añadir categoría">+</button>
+      </form>
+    </aside>
+
+    <main>
+      <!-- Nueva tarea -->
+      <form id="form-tarea" class="tarjeta form-tarea">
+        <input type="text" name="titulo" placeholder="¿Qué tienes que hacer?" maxlength="120" required>
+        <select name="prioridad" title="Prioridad">
+          <option value="baja">Baja</option>
+          <option value="media" selected>Media</option>
+          <option value="alta">Alta</option>
+        </select>
+        <input type="date" name="fecha_limite" title="Fecha límite">
+        <select name="categoria_id" class="select-categorias" title="Categoría"></select>
+        <button type="submit" class="primario">Añadir</button>
+      </form>
+
+      <!-- Filtros -->
+      <div class="filtros">
+        <div class="pestanas" id="pestanas">
+          <button data-estado="pendientes" class="activa">Pendientes</button>
+          <button data-estado="completadas">Hechas</button>
+          <button data-estado="vencidas">Vencidas</button>
+          <button data-estado="todas">Todas</button>
+        </div>
+        <input type="search" id="buscar" placeholder="Buscar…">
+        <select id="filtro-prioridad" title="Filtrar por prioridad">
+          <option value="">Cualquier prioridad</option>
+          <option value="alta">Alta</option>
+          <option value="media">Media</option>
+          <option value="baja">Baja</option>
+        </select>
+        <select id="orden" title="Ordenar">
+          <option value="-creada_en">Más recientes</option>
+          <option value="creada_en">Más antiguas</option>
+          <option value="fecha_limite">Fecha límite</option>
+          <option value="-prioridad">Prioridad</option>
+          <option value="titulo">Título (A-Z)</option>
+        </select>
+      </div>
+
+      <ul id="lista-tareas" class="tareas"></ul>
+      <p id="vacio" class="vacio" hidden>No hay tareas aquí.</p>
+
+      <div class="paginacion" id="paginacion">
+        <button id="anterior">← Anterior</button>
+        <span id="info-pagina"></span>
+        <button id="siguiente">Siguiente →</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Ventana para editar una tarea -->
+  <dialog id="dialogo">
+    <form id="form-editar" method="dialog">
+      <h2>Editar tarea</h2>
+      <label>Título <input type="text" name="titulo" maxlength="120" required></label>
+      <label>Descripción <textarea name="descripcion" rows="3" maxlength="2000"></textarea></label>
+      <div class="fila">
+        <label>Prioridad
+          <select name="prioridad">
+            <option value="baja">Baja</option>
+            <option value="media">Media</option>
+            <option value="alta">Alta</option>
+          </select>
+        </label>
+        <label>Fecha límite <input type="date" name="fecha_limite"></label>
+      </div>
+      <label>Categoría <select name="categoria_id" class="select-categorias"></select></label>
+      <div class="botones">
+        <button type="button" id="cancelar">Cancelar</button>
+        <button type="submit" class="primario">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="aviso" class="aviso" hidden></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

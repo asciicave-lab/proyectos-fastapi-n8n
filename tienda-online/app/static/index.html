@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienda Online</title>
+  <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor cabecera-fila">
+      <a href="#/" class="logo"><span class="logo-icono">◆</span> <span id="nombre-tienda">Tienda Online</span></a>
+      <form id="form-buscar" class="buscador" role="search">
+        <input type="search" name="q" placeholder="Buscar productos…" aria-label="Buscar productos">
+      </form>
+      <nav id="menu" class="menu"></nav>
+    </div>
+  </header>
+
+  <main id="vista" class="contenedor"></main>
+
+  <footer class="pie contenedor">
+    Proyecto de práctica · los pagos son simulados, no se cobra nada.
+  </footer>
+
+  <div id="avisos" class="avisos" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

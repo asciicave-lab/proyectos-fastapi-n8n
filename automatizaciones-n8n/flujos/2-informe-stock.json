@@ -1,0 +1,102 @@
+{
+  "id": "TiendaStockWf002",
+  "name": "Tienda · 2 · Informe diario de ventas y stock",
+  "active": false,
+  "settings": { "executionOrder": "v1", "timezone": "Europe/Madrid" },
+  "nodes": [
+    {
+      "id": "b1b2c3d4-0002-4000-8000-000000000001",
+      "name": "Cada día a las 9:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 200],
+      "parameters": { "rule": { "interval": [{ "triggerAtHour": 9 }] } }
+    },
+    {
+      "id": "b1b2c3d4-0002-4000-8000-000000000002",
+      "name": "Ejecutar a mano",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 400],
+      "parameters": {}
+    },
+    {
+      "id": "b1b2c3d4-0002-4000-8000-000000000003",
+      "name": "Iniciar sesión en la tienda",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [240, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.TIENDA_URL }}/api/auth/login",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            { "name": "username", "value": "={{ $env.TIENDA_ADMIN_EMAIL }}" },
+            { "name": "password", "value": "={{ $env.TIENDA_ADMIN_PASSWORD }}" }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b1b2c3d4-0002-4000-8000-000000000004",
+      "name": "Pedir estadísticas",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300],
+      "parameters": {
+        "url": "={{ $env.TIENDA_URL }}/api/admin/estadisticas",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [{ "name": "Authorization", "value": "=Bearer {{ $json.access_token }}" }]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b1b2c3d4-0002-4000-8000-000000000005",
+      "name": "Redactar informe",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [720, 300],
+      "parameters": {
+        "jsCode": "// Convierte las estadísticas en un informe en Markdown\nconst e = $input.first().json;\nconst euros = (c) => (c / 100).toLocaleString('es-ES', { style: 'currency', currency: 'EUR' });\nconst hoy = $now.setZone('Europe/Madrid');\n\nconst ayer = e.ventas_ultimos_dias.at(-2);\nconst semana = e.ventas_ultimos_dias.reduce((s, d) => s + d.total_centimos, 0);\n\nconst lineas = [\n  `# Informe de la tienda · ${hoy.toFormat('dd/LL/yyyy')}`,\n  '',\n  '## Ventas',\n  `- Ayer: ${euros(ayer.total_centimos)} en ${ayer.pedidos} pedido(s)`,\n  `- Últimos 7 días: ${euros(semana)}`,\n  `- Total histórico: ${euros(e.ventas_totales_centimos)}`,\n  '',\n  '## Pedidos que requieren atención',\n  `- Pagados, pendientes de enviar: **${e.pedidos_por_estado.pagado}**`,\n  `- Pendientes de pago: ${e.pedidos_por_estado.pendiente}`,\n  '',\n  '## Más vendidos',\n  ...(e.mas_vendidos.length\n    ? e.mas_vendidos.map((p, i) => `${i + 1}. ${p.nombre}: ${p.unidades} ud. (${euros(p.ingresos_centimos)})`)\n    : ['Todavía no hay ventas.']),\n  '',\n  '## Stock bajo',\n  ...(e.stock_bajo.length\n    ? e.stock_bajo.map((p) => `- ${p.stock === 0 ? '**AGOTADO**' : `${p.stock} ud.`} · ${p.nombre}`)\n    : ['Todo el stock está bien.']),\n  '',\n];\n\nreturn [{\n  json: {\n    informe: lineas.join('\\n'),\n    archivo: `informe-${hoy.toFormat('yyyy-LL-dd')}.md`,\n    productos_stock_bajo: e.stock_bajo.length,\n  },\n}];"
+      }
+    },
+    {
+      "id": "b1b2c3d4-0002-4000-8000-000000000006",
+      "name": "Informe a archivo",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [960, 300],
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "informe",
+        "options": { "fileName": "={{ $json.archivo }}" }
+      }
+    },
+    {
+      "id": "b1b2c3d4-0002-4000-8000-000000000007",
+      "name": "Guardar informe",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [1200, 300],
+      "parameters": {
+        "operation": "write",
+        "fileName": "={{ $env.ARCHIVOS }}/salidas/informes/{{ $binary.data.fileName }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Cada día a las 9:00": { "main": [[{ "node": "Iniciar sesión en la tienda", "type": "main", "index": 0 }]] },
+    "Ejecutar a mano": { "main": [[{ "node": "Iniciar sesión en la tienda", "type": "main", "index": 0 }]] },
+    "Iniciar sesión en la tienda": { "main": [[{ "node": "Pedir estadísticas", "type": "main", "index": 0 }]] },
+    "Pedir estadísticas": { "main": [[{ "node": "Redactar informe", "type": "main", "index": 0 }]] },
+    "Redactar informe": { "main": [[{ "node": "Informe a archivo", "type": "main", "index": 0 }]] },
+    "Informe a archivo": { "main": [[{ "node": "Guardar informe", "type": "main", "index": 0 }]] }
+  },
+  "pinData": {}
+}

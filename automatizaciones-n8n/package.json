@@ -1,0 +1,14 @@
+{
+  "name": "automatizaciones-n8n",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Flujos de n8n conectados a la tienda online",
+  "scripts": {
+    "start": "node --env-file=.env node_modules/n8n/bin/n8n start",
+    "importar": "node --env-file=.env node_modules/n8n/bin/n8n import:workflow --separate --input=flujos",
+    "exportar": "node --env-file=.env node_modules/n8n/bin/n8n export:workflow --all --separate --pretty --output=flujos"
+  },
+  "dependencies": {
+    "n8n": "^2.50.7"
+  }
+}
