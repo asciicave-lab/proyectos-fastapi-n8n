@@ -25,3 +25,6 @@ Thumbs.db
 .vscode/
 .idea/
 .claude/
+
+# Mensajes reales de la academia (datos personales)
+automatizaciones-n8n/archivos/academia/
