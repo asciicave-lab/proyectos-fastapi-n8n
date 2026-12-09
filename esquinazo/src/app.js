@@ -1,6 +1,7 @@
 'use strict';
 // La aplicación web (Express) sin arrancar: la usan server.js (en tu PC o en
 // un servidor propio) y la función de Netlify (netlify/functions/app.js).
+const fs = require('node:fs');
 const path = require('node:path');
 const express = require('express');
 const helmet = require('helmet');
@@ -67,13 +68,26 @@ app.get('/uploads/:name', wrap(async (req, res, next) => {
 }));
 
 // ---------- API ----------
+// La copia de seguridad que se restaura puede ser más grande que una petición normal.
+app.use('/api/admin/copia', auth.sameOrigin, express.json({ limit: '1mb' }));
 app.use('/api', auth.sameOrigin, express.json({ limit: '100kb' }));
 app.use('/api', require('./routes/public'));
 app.use('/api/admin', (req, res, next) => { res.set('Cache-Control', 'no-store'); next(); }, require('./routes/admin'));
 app.use('/api', (req, res, next) => next(new HttpError(404, 'Ruta no encontrada.')));
 
 // ---------- Páginas ----------
-app.get('/', send('public/index.html'));
+// Página principal: __SITE_URL__ (enlaces absolutos para Google y la vista previa
+// al compartir) se sustituye por la dirección pública. En Netlify lo hace
+// scripts/build-netlify.js al generar dist/.
+let indexTemplate;
+const siteUrl = (req) => (process.env.SITE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/+$/, '');
+app.get('/', (req, res) => {
+  indexTemplate ??= fs.readFileSync(path.join(ROOT, 'public/index.html'), 'utf8');
+  res.type('html').set('Cache-Control', 'no-cache').send(indexTemplate.replaceAll('__SITE_URL__', siteUrl(req)));
+});
+app.get('/sitemap.xml', (req, res) => {
+  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${siteUrl(req)}/</loc></url></urlset>\n`);
+});
 app.use('/admin/assets', express.static(path.join(ROOT, 'admin/assets'), staticOpts));
 app.get('/admin/login', wrap(async (req, res) => {
   if (await auth.loadSession(req)) return res.redirect(302, '/admin');
@@ -85,7 +99,7 @@ app.get('/admin', auth.requireAuthPage, (req, res) => {
   res.sendFile(path.join(ROOT, 'admin/index.html'));
 });
 app.get('/admin/', (req, res) => res.redirect(301, '/admin'));
-app.get('/robots.txt', (req, res) => res.type('text/plain').send('User-agent: *\nDisallow: /admin\nDisallow: /api\n'));
+app.get('/robots.txt', (req, res) => res.type('text/plain').send(`User-agent: *\nDisallow: /admin\nDisallow: /api\nSitemap: ${siteUrl(req)}/sitemap.xml\n`));
 
 app.use((req, res) => res.status(404).sendFile(path.join(ROOT, 'public/404.html')));
 
@@ -118,6 +132,8 @@ function ready() {
   readyPromise ??= (async () => {
     await ensureAdmin();
     if (await seedIfEmpty()) console.log('Carta inicial cargada.');
+    const updates = await require('./settings').applyDataUpdates();
+    if (updates) console.log(`Datos actualizados (${updates} cambio/s).`);
   })().catch((err) => { readyPromise = undefined; throw err; });
   return readyPromise;
 }

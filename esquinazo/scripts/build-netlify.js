@@ -19,7 +19,12 @@ const CSP = [
 fs.rmSync(DIST, { recursive: true, force: true });
 const copy = (from, to) => fs.cpSync(path.join(ROOT, from), path.join(DIST, to), { recursive: true });
 
-copy('public/index.html', 'index.html');
+// Dirección pública para Google y la vista previa al compartir: la variable
+// SITE_URL si existe; si no, el dominio principal que da Netlify (URL).
+const SITE_URL = (process.env.SITE_URL || process.env.URL || 'https://elesquinazo.netlify.app').replace(/\/+$/, '');
+fs.mkdirSync(DIST, { recursive: true });
+fs.writeFileSync(path.join(DIST, 'index.html'),
+  fs.readFileSync(path.join(ROOT, 'public/index.html'), 'utf8').replaceAll('__SITE_URL__', SITE_URL));
 copy('public/404.html', '404.html');
 copy('public/css', 'css');
 copy('public/js', 'js');
@@ -40,5 +45,7 @@ fs.writeFileSync(path.join(DIST, '_headers'), `/*
   Cache-Control: public, max-age=2592000
 `);
 
-fs.writeFileSync(path.join(DIST, 'robots.txt'), 'User-agent: *\nDisallow: /admin\nDisallow: /api\n');
-console.log('✓ Carpeta dist/ preparada para Netlify.');
+fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nDisallow: /admin\nDisallow: /api\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+fs.writeFileSync(path.join(DIST, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE_URL}/</loc></url></urlset>\n`);
+console.log(`✓ Carpeta dist/ preparada para Netlify (${SITE_URL}).`);

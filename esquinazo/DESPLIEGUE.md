@@ -73,6 +73,7 @@ Una vez configurado, **cada `git push` a GitHub publica la web sola**.
 4. Los cambios de DNS tardan desde minutos hasta 24-48 horas en aplicarse.
 5. Cuando el dominio funcione, en **Domain management → HTTPS**, Netlify activa solo el certificado gratuito (el candado). Si no lo hace, pulsa **Verify DNS configuration** y luego **Provision certificate**.
 6. En **Domain management** elige el dominio principal (*Primary domain*). Por ejemplo, `elesquinazosanlucar.es`; el otro redirigirá a él.
+7. Vuelve a publicar (**Deploys → Trigger deploy**): así la vista previa de WhatsApp y la ficha de Google usan el dominio nuevo. Si quieres fijarlo a mano, crea la variable `SITE_URL` (por ejemplo `https://elesquinazosanlucar.es`).
 
 ## Paso 3 · Publicar cambios a partir de ahora
 
@@ -89,6 +90,8 @@ Una vez configurado, **cada `git push` a GitHub publica la web sola**.
 - Estas cifras pueden cambiar: consulta la página de precios de Netlify.
 
 ## Copias de seguridad de la web publicada
+
+La forma sencilla: entra en el panel, **Mi cuenta → Descargar copia**, y guarda el archivo. Para deshacer un error, **Restaurar una copia…** con ese archivo. Conviene descargar una antes de cambios grandes en la carta.
 
 Los datos están en Netlify Blobs, en dos almacenes: `esquinazo-datos` (carta, textos, usuario) y `esquinazo-imagenes` (fotos). Se ven en Netlify, en **Blobs**.
 

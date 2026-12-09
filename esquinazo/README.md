@@ -111,7 +111,7 @@ y escribe la nueva contraseña dos veces (no se ve mientras escribes). Se cierra
 | **Añadir / editar producto** | Nombre, categoría, precio y unidad (ración, tapa, unidad…), **segundo precio opcional** (por ejemplo la ½ ración), descripción, **alérgenos** (los 14 obligatorios), visible sí/no y foto (haz clic o arrastra el archivo). A la derecha ves cómo quedará en la web. |
 | **Categorías** | Crear, renombrar, eliminar (solo si está vacía) y cambiar el orden con las flechas ▲ ▼. |
 | **Datos del negocio** | Nombre, subtítulo, título y texto de portada, texto de presentación, nota de la carta (platos del día, pan y picos, IVA), dirección, teléfono, Facebook, Instagram, horario de invierno/verano, aviso del horario, imagen principal, logo y foto del local (la terraza). |
-| **Mi cuenta** | Cambiar la contraseña. |
+| **Mi cuenta** | Cambiar la contraseña y la **copia de seguridad**: «Descargar copia» guarda un archivo con la carta y los datos del negocio; «Restaurar una copia…» los deja como estaban (por ejemplo, si se borra un plato sin querer). Las fotos no van en el archivo. |
 
 ### Fotos de productos
 
@@ -188,6 +188,20 @@ esquinazo/
 - **Subida de archivos**: solo JPG/PNG/WebP, tamaño máximo, comprobación del contenido real y re-codificación (un archivo malicioso renombrado a `.png` se rechaza). Los SVG no se admiten.
 - **Fuerza bruta**: bloqueo temporal tras varios intentos fallidos (guardado, para que funcione también en Netlify).
 - Rutas `/admin` y `/api/admin/*` protegidas: sin sesión, redirigen al login o responden 401.
+
+### Google y vista previa al compartir
+
+La página principal lleva la ficha del restaurante para Google (datos estructurados `Restaurant`: dirección, teléfono, que no se hacen reservas, enlace a la carta), la vista previa con foto para WhatsApp y redes (`public/img/compartir.jpg`, 1200×630), y `sitemap.xml`. Las direcciones se completan solas con la dirección pública de la web (en Netlify, la variable `SITE_URL` o el dominio principal).
+
+Para regenerar la imagen de vista previa tras cambiar `scripts/imagen-compartir.html`: `npm run imagen-compartir` (usa Microsoft Edge).
+
+### Pruebas automáticas
+
+```powershell
+npm test
+```
+
+Arranca la web con datos temporales y una contraseña aleatoria (no toca tus datos) y comprueba 147 casos en los dos modos de almacenamiento, archivos y Netlify Blobs: carta pública, login, CSRF, productos, fotos, copia de seguridad, seguridad, cambios simultáneos… GitHub las ejecuta solas en cada `git push` (`.github/workflows/esquinazo.yml`).
 
 ## 9. Publicarla en internet
 

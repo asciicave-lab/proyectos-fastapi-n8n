@@ -14,7 +14,9 @@
     "cambiar-password": "node scripts/cambiar-password.js",
     "ilustraciones": "node scripts/generar-ilustraciones.js",
     "reiniciar-demo": "node scripts/reiniciar-demo.js",
-    "build:netlify": "node scripts/build-netlify.js"
+    "build:netlify": "node scripts/build-netlify.js",
+    "test": "node --test --test-concurrency=1 test/archivos.test.js test/netlify.test.js",
+    "imagen-compartir": "node scripts/imagen-compartir.js"
   },
   "dependencies": {
     "@fontsource/anton": "^5.3.1",

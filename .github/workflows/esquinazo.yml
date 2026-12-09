@@ -1,0 +1,31 @@
+# Pruebas automáticas de la web de El Esquinazo (carpeta esquinazo/).
+# Se ejecutan en cada push y pull request que cambie esa carpeta.
+name: El Esquinazo · pruebas
+
+on:
+  push:
+    paths: ['esquinazo/**', '.github/workflows/esquinazo.yml']
+  pull_request:
+    paths: ['esquinazo/**', '.github/workflows/esquinazo.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: esquinazo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: esquinazo/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - name: Comprobar que se genera la web para Netlify
+        run: npm run build:netlify

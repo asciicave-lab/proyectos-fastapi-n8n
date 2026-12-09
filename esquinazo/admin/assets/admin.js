@@ -741,9 +741,39 @@
       } catch (err) { showErrors(form, err); } finally { submit.disabled = false; }
     });
     return [
-      pageHead('Mi cuenta', 'Cambia la contraseña de acceso al panel.'),
+      pageHead('Mi cuenta', 'Cambia la contraseña de acceso al panel y guarda copias de la carta.'),
       h('section', { class: 'box' }, [h('h2', { text: 'Cambiar contraseña' }), form]),
+      backupBox(),
     ];
+  }
+
+  // Copia de seguridad: descarga y restauración de la carta y los datos del negocio.
+  function backupBox() {
+    const download = h('a', { class: 'btn btn--primary', href: '/api/admin/copia', download: '', text: 'Descargar copia' });
+    const input = h('input', { type: 'file', accept: 'application/json,.json', hidden: true });
+    const restore = h('button', { class: 'btn btn--ghost', type: 'button', text: 'Restaurar una copia…' });
+    restore.addEventListener('click', () => input.click());
+    input.addEventListener('change', async () => {
+      const file = input.files[0];
+      input.value = '';
+      if (!file) return;
+      let data;
+      try { data = JSON.parse(await file.text()); } catch { toast('Ese archivo no es una copia de la carta.', 'error'); return; }
+      const fecha = data?.fecha ? new Date(data.fecha).toLocaleString('es-ES') : 'fecha desconocida';
+      const sure = await confirmBox(`La carta y los datos del negocio volverán a como estaban en la copia (${fecha}). Lo que hayas cambiado después se perderá.`,
+        { title: '¿Restaurar esta copia?', ok: 'Restaurar' });
+      if (!sure) return;
+      restore.disabled = true;
+      try {
+        const r = await api('POST', '/api/admin/copia', data);
+        toast(`Copia restaurada: ${r.categories} categorías y ${r.products} platos.`);
+      } catch (err) { toast(err.message, 'error'); } finally { restore.disabled = false; }
+    });
+    return h('section', { class: 'box' }, [
+      h('h2', { text: 'Copia de seguridad' }),
+      h('p', { class: 'muted', text: 'Descarga un archivo con la carta (categorías, platos, precios y alérgenos) y los datos del negocio. Guárdalo en el móvil o el ordenador: si algo se borra sin querer, puedes volver a cargarlo. Las fotos no van en el archivo; un plato cuya foto se haya borrado quedará sin foto.' }),
+      h('div', { class: 'backup-actions' }, [download, restore, input]),
+    ]);
   }
 
   // ---------- Enrutador ----------

@@ -133,6 +133,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .box + .box { margin-top: 1.2rem; }
 .quick > .box + .box, .form-stack > .box + .box { margin-top: 0; }
 .box h2 { font-size: 1.15rem; text-transform: uppercase; margin-bottom: 1.1rem; }
+.backup-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
 
 /* ---------- Resumen ---------- */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.4rem; }

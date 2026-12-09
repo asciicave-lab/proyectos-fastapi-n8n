@@ -12,6 +12,7 @@ let base;
 function internalServer() {
   base ??= new Promise((resolve, reject) => {
     const server = app.listen(0, '127.0.0.1', () => resolve(`http://127.0.0.1:${server.address().port}`));
+    server.unref(); // no impide que el proceso termine (pruebas)
     server.on('error', (err) => { base = undefined; reject(err); });
   });
   return base;

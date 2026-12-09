@@ -22,7 +22,7 @@ const FIELDS = {
   },
   address: { label: 'La dirección', max: 120, default: 'Calle Fray Isidoro de Sevilla, 5' },
   city: { label: 'La localidad', max: 120, default: 'Sanlúcar de Barrameda (Cádiz)' },
-  phone: { label: 'El teléfono', max: 30, type: 'phone', default: '' },
+  phone: { label: 'El teléfono', max: 30, type: 'phone', default: '+34 636 97 17 87' },
   facebook_url: {
     label: 'El enlace de Facebook', max: 300, type: 'url',
     default: 'https://www.facebook.com/p/Chiringuito-El-Esquinazo-100070103380166/',
@@ -37,7 +37,7 @@ const FIELDS = {
   },
   hours_winter: {
     label: 'El horario de invierno', max: 200, multiline: true,
-    default: 'Sábados y domingos a mediodía, de 13:00 a 17:00 aproximadamente.',
+    default: 'De viernes a domingo a mediodía, de 13:00 a 17:00 aproximadamente.',
   },
   hours_summer: {
     label: 'El horario de verano', max: 200, multiline: true,
@@ -45,7 +45,7 @@ const FIELDS = {
   },
   hours_note: {
     label: 'La nota del horario', max: 250, multiline: true,
-    default: 'El horario puede cambiar según la temporada. Antes de venir, consulta nuestro Facebook o llámanos para confirmarlo.',
+    default: 'No se hacen reservas. El horario puede cambiar según la temporada: antes de venir, consulta nuestro Facebook o llámanos para confirmarlo.',
   },
 };
 const IMAGE_KEYS = ['hero_image', 'logo_image', 'about_image'];
@@ -70,4 +70,44 @@ async function setMany(values, { replace = false } = {}) {
   return withDefaults(saved);
 }
 
-module.exports = { FIELDS, IMAGE_KEYS, getAll, setMany };
+// Cambios de datos que llegan con una versión nueva de la web. Cada uno se aplica
+// una sola vez (queda anotado en el propio documento) y solo si el valor guardado
+// sigue siendo el antiguo: nunca pisa lo que el dueño haya escrito en el panel.
+const DATA_UPDATES = [
+  {
+    id: '2026-12-telefono-y-reservas',
+    apply(doc) {
+      if (!doc.phone) doc.phone = FIELDS.phone.default;
+      const oldNote = 'El horario puede cambiar según la temporada. Antes de venir, consulta nuestro Facebook o llámanos para confirmarlo.';
+      if (doc.hours_note === undefined || doc.hours_note === oldNote) doc.hours_note = FIELDS.hours_note.default;
+    },
+  },
+  {
+    id: '2026-12-invierno-viernes',
+    apply(doc) {
+      const old = 'Sábados y domingos a mediodía, de 13:00 a 17:00 aproximadamente.';
+      if (doc.hours_winter === undefined || doc.hours_winter === old) doc.hours_winter = FIELDS.hours_winter.default;
+    },
+  },
+];
+
+/** Aplica los cambios pendientes de DATA_UPDATES. Devuelve cuántos se aplicaron. */
+async function applyDataUpdates() {
+  let applied = 0;
+  await store.updateDoc(DOC, {}, (current) => {
+    const doc = { ...current };
+    const done = new Set(Array.isArray(doc._actualizaciones) ? doc._actualizaciones : []);
+    applied = 0;
+    for (const u of DATA_UPDATES) {
+      if (done.has(u.id)) continue;
+      u.apply(doc);
+      done.add(u.id);
+      applied++;
+    }
+    doc._actualizaciones = [...done];
+    return doc;
+  });
+  return applied;
+}
+
+module.exports = { FIELDS, IMAGE_KEYS, getAll, setMany, applyDataUpdates };

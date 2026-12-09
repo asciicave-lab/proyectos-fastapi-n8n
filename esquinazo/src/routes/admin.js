@@ -5,6 +5,7 @@ const express = require('express');
 const catalog = require('../catalog');
 const auth = require('../auth');
 const settings = require('../settings');
+const backup = require('../backup');
 const v = require('../validate');
 const { upload, saveImage, deleteImage } = require('../images');
 const { HttpError, wrap } = require('../errors');
@@ -280,6 +281,14 @@ router.delete('/products/:id', wrap(async (req, res) => {
 
 // ---------- Datos generales ----------
 router.get('/settings', wrap(async (req, res) => res.json(await settings.getAll())));
+
+// Copia de seguridad de la carta y los datos del negocio (ver src/backup.js).
+router.get('/copia', wrap(async (req, res) => {
+  const day = new Date().toISOString().slice(0, 10);
+  res.set('Content-Disposition', `attachment; filename="copia-esquinazo-${day}.json"`);
+  res.type('application/json').send(JSON.stringify(await backup.exportBackup(), null, 2));
+}));
+router.post('/copia', wrap(async (req, res) => res.json(await backup.restoreBackup(req.body))));
 router.get('/allergens', (req, res) => res.json(allergens.ALLERGENS.map(([key, name]) => ({ key, name }))));
 
 const settingsUpload = upload.fields([
