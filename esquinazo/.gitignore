@@ -1,0 +1,17 @@
+# Dependencias
+node_modules/
+
+# Configuración local y secretos (se sube .env.example)
+.env
+
+# Base de datos, contraseña inicial e imágenes subidas por el administrador
+datos/
+uploads/
+*.db
+*.db-shm
+*.db-wal
+
+# Editor / herramientas
+.claude/
+dist/
+.netlify/

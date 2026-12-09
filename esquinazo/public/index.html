@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Esquinazo · Carnes a la brasa en Sanlúcar de Barrameda</title>
+  <meta name="description" content="El Esquinazo: carnes a la brasa, hamburguesas, chorizos, pinchos y preparados para barbacoa en Sanlúcar de Barrameda (Cádiz).">
+  <meta name="theme-color" content="#0f0d0c">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/anton/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#catalogo">Saltar a la carta</a>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#inicio" aria-label="Inicio">
+        <img class="brand__logo" id="brand-logo" alt="" hidden>
+        <img class="brand__icon" id="brand-icon" src="/img/llama.svg" alt="" width="34" height="34">
+        <span class="brand__text">
+          <span class="brand__name" data-setting="business_name">El Esquinazo</span>
+          <span class="brand__tag" data-setting="business_tagline">Chiringuito · Carnes a la brasa</span>
+        </span>
+      </a>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#catalogo">Carta</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#donde">Dónde estamos</a>
+        <a class="nav__cta" data-link="facebook_url" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero__bg" id="hero-bg" aria-hidden="true"></div>
+      <div class="hero__embers" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="hero__content">
+        <p class="eyebrow"><span class="eyebrow__line"></span><span data-setting="business_name">El Esquinazo</span> · Sanlúcar de Barrameda</p>
+        <h1 class="hero__title" data-setting="hero_title">EL SABOR DEL FUEGO</h1>
+        <p class="hero__text" data-setting="hero_text"></p>
+        <div class="hero__actions">
+          <a class="btn btn--fire" href="#catalogo">Ver la carta</a>
+          <a class="btn btn--ghost" href="#donde">Horario y dirección</a>
+        </div>
+      </div>
+      <a class="hero__scroll" href="#catalogo" aria-label="Bajar al catálogo"></a>
+    </section>
+
+    <section class="values" aria-label="Lo que nos define">
+      <div class="value"><span class="value__icon value__icon--fire" aria-hidden="true"></span><div><strong>Barbacoa</strong><span>Carne de hembra gallega a la brasa</span></div></div>
+      <div class="value"><span class="value__icon value__icon--meat" aria-hidden="true"></span><div><strong>Tapas y fritos</strong><span>Sabor de Sanlúcar, por tapa o media</span></div></div>
+      <div class="value"><span class="value__icon value__icon--home" aria-hidden="true"></span><div><strong>Terraza</strong><span>Al aire libre, para compartir</span></div></div>
+    </section>
+
+    <section class="catalog" id="catalogo" aria-labelledby="catalog-title">
+      <div class="section-head">
+        <p class="kicker">Lo que sale de la cocina</p>
+        <h2 id="catalog-title">Nuestra carta</h2>
+        <p class="section-head__text" data-setting="catalog_note"></p>
+      </div>
+      <div class="filters-wrap">
+        <div class="filters" id="filters" role="tablist" aria-label="Filtrar por categoría"></div>
+      </div>
+      <div class="catalog__body" id="catalog-body" aria-live="polite">
+        <div class="loading"><span class="spinner" aria-hidden="true"></span> Encendiendo la brasa…</div>
+      </div>
+      <p class="allergy-note">¿Tienes alguna alergia o intolerancia? Cada plato indica sus alérgenos; ante cualquier duda, pregúntanos antes de pedir.</p>
+    </section>
+
+    <section class="about" id="nosotros" aria-labelledby="about-title">
+      <div class="about__inner">
+        <figure class="about__photo" id="about-photo" hidden><img id="about-img" alt="La terraza de El Esquinazo" loading="lazy"></figure>
+        <div class="about__mark" id="about-mark" aria-hidden="true"><img src="/img/llama.svg" alt="" width="120" height="120"></div>
+        <div>
+          <p class="kicker">Quiénes somos</p>
+          <h2 id="about-title" data-setting="intro_title">Brasa, carne y tradición</h2>
+          <div class="about__text" id="intro-text"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="where" id="donde" aria-labelledby="where-title">
+      <div class="section-head">
+        <p class="kicker">Ven a vernos</p>
+        <h2 id="where-title">Dónde estamos</h2>
+      </div>
+      <div class="where__grid">
+        <article class="info-card">
+          <h3>Dirección</h3>
+          <p class="info-card__big"><span data-setting="address"></span><br><span data-setting="city"></span></p>
+          <div class="info-card__actions">
+            <a class="btn btn--fire btn--sm" id="maps-link" href="#" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+            <a class="btn btn--ghost btn--sm" id="phone-link" href="#" hidden>Llamar</a>
+          </div>
+        </article>
+        <article class="info-card">
+          <h3>Horario</h3>
+          <dl class="hours">
+            <div><dt>Invierno</dt><dd data-setting="hours_winter"></dd></div>
+            <div><dt>Verano</dt><dd data-setting="hours_summer"></dd></div>
+          </dl>
+          <p class="notice"><span aria-hidden="true">!</span><span data-setting="hours_note"></span></p>
+          <div class="info-card__actions">
+            <a class="btn btn--ghost btn--sm" data-link="facebook_url" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a class="btn btn--ghost btn--sm" data-link="instagram_url" href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <p class="footer__name" data-setting="business_name">El Esquinazo</p>
+        <p><span data-setting="address"></span> · <span data-setting="city"></span></p>
+      </div>
+      <div class="footer__hours">
+        <p><strong>Invierno:</strong> <span data-setting="hours_winter"></span></p>
+        <p><strong>Verano:</strong> <span data-setting="hours_summer"></span></p>
+      </div>
+      <div class="footer__links">
+        <a data-link="facebook_url" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a data-link="instagram_url" href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a id="footer-phone" href="#" hidden></a>
+      </div>
+    </div>
+    <p class="footer__copy">© <span id="year"></span> <span data-setting="business_name">El Esquinazo</span>. Precios en euros con IVA incluido, sujetos a cambios.</p>
+  </footer>
+
+  <dialog class="modal" id="product-modal" aria-labelledby="modal-name">
+    <button class="modal__close" id="modal-close" aria-label="Cerrar">×</button>
+    <div class="modal__media" id="modal-media"></div>
+    <div class="modal__body">
+      <p class="kicker" id="modal-category"></p>
+      <h3 id="modal-name"></h3>
+      <div class="modal__prices" id="modal-price"></div>
+      <div class="allergens" id="modal-allergens"></div>
+      <p class="modal__desc" id="modal-desc"></p>
+      <p class="modal__hint">Si tienes alguna alergia o intolerancia, avísanos al pedir. Pregunta también por los platos del día.</p>
+    </div>
+  </dialog>
+</body>
+</html>

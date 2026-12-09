@@ -1,0 +1,30 @@
+{
+  "name": "el-esquinazo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Catálogo web de El Esquinazo (carnes a la brasa, Sanlúcar de Barrameda) con panel de administración",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "cambiar-password": "node scripts/cambiar-password.js",
+    "ilustraciones": "node scripts/generar-ilustraciones.js",
+    "reiniciar-demo": "node scripts/reiniciar-demo.js",
+    "build:netlify": "node scripts/build-netlify.js"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/oswald": "^5.3.1",
+    "@netlify/blobs": "^11.1.12",
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "multer": "^2.5.0",
+    "sharp": "^0.35.6"
+  }
+}

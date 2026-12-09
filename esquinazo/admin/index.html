@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel · El Esquinazo</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/admin/assets/admin.css">
+  <script src="/admin/assets/admin.js" defer></script>
+</head>
+<body class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__brand">
+      <img src="/img/llama.svg" alt="" width="34" height="34">
+      <div><strong>El Esquinazo</strong><span>Panel de gestión</span></div>
+    </div>
+    <nav class="sidebar__nav" aria-label="Secciones del panel">
+      <a href="#/" data-nav="dashboard"><span class="ico ico--home"></span>Resumen</a>
+      <a href="#/productos" data-nav="products"><span class="ico ico--box"></span>Productos</a>
+      <a href="#/categorias" data-nav="categories"><span class="ico ico--tag"></span>Categorías</a>
+      <a href="#/negocio" data-nav="settings"><span class="ico ico--store"></span>Datos del negocio</a>
+      <a href="#/cuenta" data-nav="account"><span class="ico ico--user"></span>Mi cuenta</a>
+    </nav>
+    <div class="sidebar__foot">
+      <a class="btn btn--ghost btn--block" href="/" target="_blank" rel="noopener">Ver la web ↗</a>
+      <p class="sidebar__user">Sesión: <strong id="current-user">…</strong></p>
+      <button class="btn btn--link" id="logout" type="button">Cerrar sesión</button>
+    </div>
+  </aside>
+  <div class="app__main">
+    <header class="mobilebar">
+      <button class="mobilebar__menu" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <strong>El Esquinazo · Panel</strong>
+    </header>
+    <main class="view" id="view" tabindex="-1">
+      <p class="muted">Cargando…</p>
+    </main>
+  </div>
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <dialog class="confirm" id="confirm">
+    <form method="dialog">
+      <h2 id="confirm-title">¿Seguro?</h2>
+      <p id="confirm-text"></p>
+      <div class="confirm__actions">
+        <button class="btn btn--ghost" value="cancel">Cancelar</button>
+        <button class="btn btn--danger" value="ok" id="confirm-ok">Eliminar</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
