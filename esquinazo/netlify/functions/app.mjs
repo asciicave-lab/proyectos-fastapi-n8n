@@ -18,7 +18,15 @@ function internalServer() {
 }
 
 export default async (request, context) => {
-  await ready(); // la primera vez: crea el administrador y carga la carta
+  try {
+    await ready(); // la primera vez: crea el administrador y carga la carta
+  } catch (err) {
+    // El detalle queda en el registro de Netlify (Logs > Functions), no a la vista del público.
+    console.error('No se pudo preparar la web:', err.message);
+    return new Response('La web no está disponible en este momento. Inténtalo de nuevo en unos minutos.', {
+      status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Retry-After': '60' },
+    });
+  }
   const url = new URL(request.url);
   const headers = new Headers(request.headers);
   // Cabeceras internas: el dominio público y la IP real del visitante (no se aceptan del cliente).

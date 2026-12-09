@@ -17,9 +17,3 @@
   node_bundler = "esbuild"
   external_node_modules = ["sharp"]
   included_files = ["admin/*.html", "public/404.html", "demo-imagenes/**"]
-
-[[redirects]]
-  from = "/admin/"
-  to = "/admin"
-  status = 301
-  force = true

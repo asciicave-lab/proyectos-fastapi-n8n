@@ -18,12 +18,7 @@
   included_files = ["admin/*.html", "public/404.html", "demo-imagenes/**"]
 
 # La API, el panel y las fotos los atiende la función (ver "config.path" en
-# netlify/functions/app.mjs).
-[[redirects]]
-  from = "/admin/"
-  to = "/admin"
-  status = 301
-  force = true
+# netlify/functions/app.mjs). Netlify ya trata /admin/ igual que /admin.
 
 # Redirige elesquinazosanlucar.es (sin www) a la versión con www, o al revés,
 # se configura en Netlify: Domain management > Primary domain.
