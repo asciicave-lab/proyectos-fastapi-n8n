@@ -1,0 +1,25 @@
+# Este repositorio tiene varios proyectos. La web de El Esquinazo, que es la
+# que se publica en Netlify, está en la carpeta "esquinazo". Su configuración
+# completa está en esquinazo/netlify.toml; aquí se repite indicando la carpeta
+# base, para que funcione aunque el "Base directory" no esté puesto en Netlify.
+# Las rutas de abajo son relativas a esa carpeta base.
+
+[build]
+  base = "esquinazo"
+  command = "npm run build:netlify"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["sharp"]
+  included_files = ["admin/*.html", "public/404.html", "demo-imagenes/**"]
+
+[[redirects]]
+  from = "/admin/"
+  to = "/admin"
+  status = 301
+  force = true
